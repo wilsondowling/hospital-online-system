@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hospital Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ███ PRELOADER ███ -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <p>Loading Hospital System...</p>
+    </div>
+
+    <!-- LIGHT & DARK MODE TOGGLE -->
+    <button id="theme-toggle">🌙</button>
+
+    <div class="container">
+
+        <!-- AUTH BOX -->
+        <div id="auth-box" class="box fade-in">
+            <h2 id="auth-title" class="title">Sign In</h2>
+
+            <!-- SIGN IN -->
+            <div id="sign-in-box">
+                <input id="si-email" class="input" type="email" placeholder="Email">
+                <input id="si-password" class="input" type="password" placeholder="Password">
+                <button class="btn" onclick="signIn()">Sign In</button>
+                <p class="switch-text">Don’t have an account? 
+                    <a href="#" onclick="toggleAuth('signup')">Sign Up</a>
+                </p>
+            </div>
+
+            <!-- SIGN UP -->
+            <div id="sign-up-box" style="display:none;">
+                <input id="su-name" class="input" type="text" placeholder="Full Name">
+                <input id="su-email" class="input" type="email" placeholder="Email">
+                <input id="su-password" class="input" type="password" placeholder="Password">
+                <button class="btn" onclick="signUp()">Sign Up</button>
+                <p class="switch-text">Already have an account? 
+                    <a href="#" onclick="toggleAuth('signin')">Sign In</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" style="display:none;">
+
+            <!-- SIDE MENU -->
+            <div class="sidebar">
+                <h3 class="logo">🏥 HMS</h3>
+                <ul>
+                    <li onclick="openPage('home')">🏠 Home</li>
+                    <li onclick="openPage('profile')">👤 Profile</li>
+                    <li onclick="openPage('doctors')">👨‍⚕️ Doctors</li>
+                    <li onclick="openPage('appointment')">📅 Book Appointment</li>
+                    <li onclick="openPage('myAppointments')">📘 My Appointments</li>
+                    <li onclick="logout()">🚪 Logout</li>
+                </ul>
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="content">
+
+                <!-- HOME -->
+                <div id="home" class="page">
+                    <h2>Welcome, <span id="user-name"></span> 👋</h2>
+                    <p>Select a menu on the left to get started.</p>
+                </div>
+
+                <!-- PROFILE PAGE -->
+                <div id="profile" class="page" style="display:none;">
+                    <h2>Your Profile</h2>
+                    <p><b>Name:</b> <span id="p-name"></span></p>
+                    <p><b>Email:</b> <span id="p-email"></span></p>
+                </div>
+
+                <!-- DOCTORS PAGE -->
+                <div id="doctors" class="page" style="display:none;">
+                    <h2>Doctors</h2>
+                    <div class="doctor-grid">
+
+                        <div class="doctor-card">
+                            <img src="https://i.imgur.com/8Km9tLL.png">
+                            <h3>Dr. James</h3>
+                            <p>Cardiologist</p>
+                        </div>
+
+                        <div class="doctor-card">
+                            <img src="https://i.imgur.com/8Km9tLL.png">
+                            <h3>Dr. Anita</h3>
+                            <p>Orthopedic</p>
+                        </div>
+
+                        <div class="doctor-card">
+                            <img src="https://i.imgur.com/8Km9tLL.png">
+                            <h3>Dr. Kumar</h3>
+                            <p>Neurologist</p>
+                        </div>
+
+                        <div class="doctor-card">
+                            <img src="https://i.imgur.com/8Km9tLL.png">
+                            <h3>Dr. Riya</h3>
+                            <p>Pediatrician</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOOK APPOINTMENT PAGE -->
+                <div id="appointment" class="page" style="display:none;">
+                    <h2>Book Appointment</h2>
+                    
+                    <select id="doctor" class="input">
+                        <option value="">Select Doctor</option>
+                        <option>Dr. James - Cardiologist</option>
+                        <option>Dr. Anita - Orthopedic</option>
+                        <option>Dr. Kumar - Neurologist</option>
+                        <option>Dr. Riya - Pediatrician</option>
+                    </select>
+
+                    <!-- Calendar -->
+                    <input id="date" class="input" type="date">
+                    <input id="time" class="input" type="time">
+
+                    <button class="btn" onclick="bookAppointment()">Book Appointment</button>
+                </div>
+
+                <!-- MY APPOINTMENTS PAGE -->
+                <div id="myAppointments" class="page" style="display:none;">
+                    <h2>Your Appointments</h2>
+                    <ul id="appointment-list"></ul>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

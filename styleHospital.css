@@ -1,0 +1,463 @@
+/* --------------------------------------------------
+   GLOBAL STYLES
+-------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Poppins, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: 0.3s ease;
+}
+
+/* LIGHT & DARK THEME VARIABLES */
+:root {
+    --bg: #e6f2ff;
+    --box: rgba(255,255,255,0.5);
+    --input: rgba(255,255,255,0.75);
+    --sidebar: #ffffffbb;
+    --text: #003366;
+    --accent: #006eff;
+}
+
+.dark {
+    --bg: #0f1624;
+    --box: rgba(255,255,255,0.08);
+    --input: rgba(255,255,255,0.15);
+    --sidebar: rgba(0,0,0,0.4);
+    --text: #d9e6ff;
+    --accent: #4f9bff;
+}
+
+/* --------------------------------------------------
+   LOADING SCREEN
+-------------------------------------------------- */
+#loader {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+}
+
+.spinner {
+    width: 70px;
+    height: 70px;
+    border: 6px solid var(--accent);
+    border-top: 6px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s infinite linear;
+}
+
+@keyframes spin {
+    from { transform: rotate(0); }
+    to { transform: rotate(360deg); }
+}
+
+#loader p {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+/* --------------------------------------------------
+   DARK MODE BUTTON
+-------------------------------------------------- */
+#theme-toggle {
+    position: fixed;
+    right: 20px;        /* MOVED TO LEFT SIDE */
+    top: 20px;
+    padding: 12px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+    z-index: 20;
+    transition: 0.3s;
+}
+
+#theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* --------------------------------------------------
+   CONTAINER FIX (IMPORTANT!)
+-------------------------------------------------- */
+
+/* OLD: width: 400px; margin auto; (CENTERING EVERYTHING) */
+/* NEW: FULL SCREEN WIDTH */
+.container {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+/* --------------------------------------------------
+   AUTH BOX
+-------------------------------------------------- */
+.box {
+    background: var(--box);
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+.fade-in {
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------
+   INPUTS & BUTTONS
+-------------------------------------------------- */
+.input {
+    width: 90%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 8px;
+    background: var(--input);
+    color: var(--text);
+    transition: 0.3s;
+    font-size: 15px;
+}
+
+.input:focus {
+    outline: none;
+    background: white;
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.btn {
+    width: 95%;
+    padding: 12px;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    font-size: 15px;
+    margin-top: 10px;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    opacity: 0.85;
+    transform: translateY(-2px);
+}
+
+/* --------------------------------------------------
+   DASHBOARD LAYOUT (FULLY FIXED)
+-------------------------------------------------- */
+
+#dashboard {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+}
+
+/* SIDEBAR FIXED ON THE LEFT */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: var(--sidebar);
+    position: fixed;         /* NEW */
+    left: 0;                 /* NEW */
+    top: 0;                  /* NEW */
+    padding-top: 25px;
+    box-shadow: 3px 0 15px rgba(0,0,0,0.15);
+    backdrop-filter: blur(12px);
+    animation: slideLeft 0.5s ease;
+}
+
+@keyframes slideLeft {
+    from { transform: translateX(-80px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.sidebar .logo {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 30px;
+    color: var(--accent);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 16px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: var(--text);
+    border-left: 4px solid transparent;
+}
+
+.sidebar ul li:hover {
+    background: var(--input);
+    border-left: 4px solid var(--accent);
+}
+
+/* CONTENT PUSHED TO THE RIGHT OF SIDEBAR */
+.content {
+    margin-left: 250px;  /* NEW */
+    width: calc(100% - 250px);
+    padding: 40px;
+}
+
+/* --------------------------------------------------
+   PAGES
+-------------------------------------------------- */
+.page {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+h2 {
+    color: var(--accent);
+}
+
+/* PROFILE PAGE */
+#profile p {
+    font-size: 18px;
+    margin: 12px 0;
+}
+
+/* --------------------------------------------------
+   DOCTOR CARDS
+-------------------------------------------------- */
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.doctor-card {
+    background: var(--box);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.doctor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+}
+
+.doctor-card img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+/* --------------------------------------------------
+   APPOINTMENT LIST
+-------------------------------------------------- */
+
+#appointment-list li {
+    background: var(--box);
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border-left: 6px solid var(--accent);
+    transition: 0.3s;
+}
+
+#appointment-list li:hover {
+    transform: translateX(10px);
+}
+/* --------------------------------------------------
+   COLLAPSIBLE, ROUNDED SIDEBAR
+-------------------------------------------------- */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: var(--sidebar);
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding-top: 20px;
+    box-shadow: 3px 0 15px rgba(0,0,0,0.2);
+    border-radius: 0 25px 25px 0;       /* ROUNDED RIGHT SIDE */
+    transition: width 0.35s ease, border-radius 0.35s ease;
+    overflow: hidden;
+}
+
+.sidebar.collapsed {
+    width: 80px;      /* ICONS ONLY */
+    border-radius: 0 20px 20px 0;
+}
+
+/* SIDEBAR TOGGLE BUTTON */
+#collapse-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-left: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#collapse-btn:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+/* --------------------------------------------------
+   SIDEBAR PROFILE BOX
+-------------------------------------------------- */
+
+.sidebar-profile {
+    text-align: center;
+    margin-bottom: 25px;
+    transition: opacity 0.3s;
+}
+
+.sidebar.collapsed .sidebar-profile {
+    opacity: 0; /* hide profile when collapsed */
+}
+
+.sidebar-profile img {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    margin-bottom: 5px;
+}
+
+.sidebar-profile h3 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--text);
+}
+
+/* --------------------------------------------------
+   SIDE MENU
+-------------------------------------------------- */
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    cursor: pointer;
+    color: var(--text);
+    border-left: 4px solid transparent;
+    transition: 0.3s;
+}
+
+/* ICON SIZE FIX */
+.sidebar ul li i {
+    font-size: 20px;
+}
+
+.sidebar ul li:hover {
+    background: var(--input);
+    border-left: 4px solid var(--accent);
+    transform: translateX(5px);
+}
+
+/* ACTIVE MENU ITEM */
+.sidebar ul li.active {
+    background: var(--input);
+    border-left: 4px solid var(--accent);
+    font-weight: bold;
+    color: var(--accent);
+}
+
+/* HIDE TEXT when sidebar is collapsed */
+.sidebar.collapsed ul li span {
+    display: none;
+}
+
+/* KEEP ICON CENTERED WHEN COLLAPSED */
+.sidebar.collapsed ul li {
+    justify-content: center;
+}
+
+/* --------------------------------------------------
+   CONTENT PUSHED TO RIGHT
+-------------------------------------------------- */
+.content {
+    margin-left: 250px;
+    padding: 40px;
+    width: calc(100% - 250px);
+    transition: margin-left 0.35s ease, width 0.35s ease;
+}
+
+.sidebar.collapsed ~ .content {
+    margin-left: 80px;
+    width: calc(100% - 80px);
+}
+
+/* --------------------------------------------------
+   ANIMATED DOCTOR CARDS
+-------------------------------------------------- */
+
+.doctor-card {
+    background: var(--box);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: 0.35s ease;
+    cursor: pointer;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    position: relative;
+}
+
+/* Hover animation */
+.doctor-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 12px 22px rgba(0,0,0,0.25);
+}
+
+/* Subtle glowing pulse */
+.doctor-card:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 15px;
+    box-shadow: 0 0 18px rgba(0,140,255,0.45);
+    opacity: 1;
+    animation: pulse 1.5s infinite ease-out;
+}
+
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 rgba(0,140,255,0.35); }
+    50%  { box-shadow: 0 0 22px rgba(0,140,255,0.6); }
+    100% { box-shadow: 0 0 0 rgba(0,140,255,0.35); }
+}
